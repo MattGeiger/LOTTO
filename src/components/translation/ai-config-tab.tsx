@@ -50,7 +50,7 @@ import {
 } from "@/components/translation/ai-config/system-prompt-dialog";
 import { toPromptConfiguration, type SystemPrompt, type SystemPromptInput } from "@/lib/ai/system-prompt-types";
 import type { AiConfigInput, AiConfigPublic } from "@/lib/ai/types";
-import { findCatalogueEntry } from "@/lib/ai/catalogue";
+import { findModelIdentity } from "@/lib/ai/catalogue";
 import { lifecycleNotice } from "./ai-config/model-notices";
 import { cn } from "@/lib/utils";
 
@@ -293,7 +293,7 @@ export function AiConfigTab() {
         size: 220,
         header: ({ column }) => <SortableHeader column={column} label="Name" />,
         cell: ({ row }) => {
-          const notice = row.original.configType === "apikey" ? lifecycleNotice(findCatalogueEntry(row.original.model)) : null;
+          const notice = row.original.configType === "apikey" ? lifecycleNotice(findModelIdentity(row.original.model)) : null;
           return <div className="space-y-1">
             <span className="font-medium">{row.original.name}</span>
             {notice ? <div><ResponsiveTruncatedText text={notice.detail} title={notice.label} className="text-xs text-muted-foreground" /></div> : null}

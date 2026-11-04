@@ -11,7 +11,7 @@ const publicConfig = {
   id: 1,
   name: "Primary",
   serviceType: "Anthropic" as const,
-  model: "claude-sonnet-4-5",
+  model: "claude-sonnet-5-5",
   inputCost: 3,
   outputCost: 15,
   unitPrice: "per_1m" as const,
@@ -55,7 +55,7 @@ const json = (body: unknown, url = "http://localhost:3000/api/ai-config", method
 const validInput = {
   name: "Primary",
   serviceType: "Anthropic",
-  model: "claude-sonnet-4-5",
+  model: "claude-sonnet-5-5",
   apiKey: "sk-test",
 };
 

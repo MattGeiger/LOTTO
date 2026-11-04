@@ -31,8 +31,16 @@ ticketed distributions (food pantries, clinics, giveaways, and similar).
 **Production deployments:** [William Temple House](https://williamtemple.app)
 and [St. Johns Food Share](https://stjohnsfoodshare.app)
 **License:** [AGPL-3.0-or-later](./LICENSE)
-**Release:** v2.0.0 — see [release notes](./docs/release-notes.md) and
+**Release:** v2.1.0 — see [release notes](./docs/release-notes.md) and
 [deployment records](./docs/RELEASES.md).
+
+## What's new in 2.1.0
+
+AI Configuration now offers Claude Sonnet, Opus and Haiku 5.5, plus GPT-6 Luna,
+GPT-6.1 Terra and GPT-6.1 Sol. Superseded models leave the preset dropdown;
+Custom remains available for compatible unlisted models. Google selections,
+the default model, saved configurations and the six-step setup are unchanged.
+See the [catalog refresh record](docs/AI_MODEL_CATALOG_REFRESH_2.1.0.md).
 
 ## What's new in 2.0
 

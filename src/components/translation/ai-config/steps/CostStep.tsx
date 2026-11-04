@@ -6,6 +6,7 @@
 import { SettingsIcon } from "@/components/animate-ui/icons/settings";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { findCatalogueEntry } from "@/lib/ai/catalogue";
 import {
   Select,
   SelectContent,
@@ -24,11 +25,13 @@ const num = (value: string): number | null => {
 };
 
 export function CostStep({ data, onChange, isLoading = false }: BaseStepProps<ApiKeyConfigData>) {
+  const referenceNote = findCatalogueEntry(data.modelName === "Custom" ? data.customModel : data.model)?.pricing.referenceNote;
   return (
     <StepWrapper icon={SettingsIcon} title="Model Pricing" description="Reference input and output token prices">
       <p className="text-sm text-muted-foreground">
         These rates are reference information. Check actual usage and billing in your provider&apos;s API portal; LOTTO does not track spending.
       </p>
+      {referenceNote ? <p role="note" className="text-sm text-muted-foreground">{referenceNote}</p> : null}
       <div className="space-y-2">
         <Label htmlFor="unitPrice">Unit Price</Label>
         <Select value={data.unitPrice || "per_1m"} onValueChange={(value) => onChange({ unitPrice: value as "per_1m" | "per_1k" })}>

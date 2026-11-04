@@ -11,6 +11,26 @@
   checkout paths, and project contacts; retained deployment identity and
   synthetic examples.
 
+## [2.1.0] — November 4, 2026
+
+### AI model catalog refresh
+
+- Replaced six presets with Claude Sonnet/Opus/Haiku 5.5 and GPT-6 Luna,
+  GPT-6.1 Terra/Sol. Preserved Astra, Fable, all Google selections and the
+  Google / Gemini 3.5 Flash-Lite default. GPT-6 Sol is Custom-only.
+- Updated internal thinking modes and reference prices/limits. Sonnet 5.5 uses
+  between-tools mode; Opus/Haiku 5.5 use low adaptive effort. OpenAI sampling
+  controls agree with the default reasoning mode. No wizard steps changed.
+- Removed unused FEED helpers/metadata and full GPT-4/5/retired generation
+  profiles. Compact identities preserve recovery notices; known retired IDs
+  stop before generation or metadata requests. Saved credentials and overrides
+  remain intact. Existing compatible Claude/Google profiles remain unlisted.
+- Corrected Sonnet 4.5 retirement and Google 2.5 routing/lifecycle guidance;
+  added Haiku's prompt-size pricing note. No dependency or schema changes.
+- Updated README, staff Help, in-app notes, FEED parity, current-state roadmap,
+  release records and the source-linked implementation/audit plan. Historical
+  rc.4 evidence is preserved. Production release targets WTH only.
+
 ## [2.0.0] — October 9, 2026
 
 ### Stable major release

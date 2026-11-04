@@ -1,3 +1,14 @@
+# LOTTO v2.1.0
+
+Owner-approved November 4, 2026: curated catalog and targeted adapter refresh,
+with the six-step workflow, Google presets/default and saved records preserved.
+WTH production is the release target; other agency projects remain untouched.
+No dependencies or database schema change. The owner waived preview and
+physical-device gates for this scope. Paid provider generation is excluded.
+
+See [implementation and validation](AI_MODEL_CATALOG_REFRESH_2.1.0.md) for the
+exact scope, official sources, audit counts and release verification.
+
 # LOTTO v2.0.0
 
 **Stable release approved October 9, 2026.** Promotes the owner-accepted RC.12

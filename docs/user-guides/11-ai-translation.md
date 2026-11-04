@@ -39,18 +39,35 @@ Before translations can run, connect at least one AI provider:
    model. It does not generate a translation or confirm available credit.
    Saving or activating a configuration does not run a billed test.
 
+### Current model choices
+
+- **OpenAI:** GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol and GPT-6 Astra.
+- **Anthropic:** Claude Sonnet 5.5, Opus 5.5, Fable 5.1 and Haiku 5.5.
+- **Google:** Gemini 3.5 Flash-Lite, 3.6 Flash, 3.8 Flash and 3.1 Pro Preview.
+
+Superseded models are no longer offered as new presets. Choose **Custom** for
+an unlisted compatible model, including GPT-6 Sol. A Custom ID does not promise
+provider availability or compatibility. Known shut-down models are reported
+before an access check or translation request; edit the configuration to select
+a current replacement. LOTTO does not automatically switch saved models.
+
 ### Model pricing and parameters
 
 **Model Pricing** shows reference input/output token rates, which you can edit.
 LOTTO does not track spending or enforce a spending budget. Check actual usage,
 charges, and credits in your provider's API portal. Rates can change, and your
-account's pricing may differ from the catalog.
+account's pricing may differ from the catalog. Haiku 5.5's base rates apply to
+prompts up to 100,000 tokens; larger prompts use higher rates, explained in
+the existing Model Pricing step.
 
 **AI Parameters** offers controls supported by the selected model. A fixed
 temperature is shown but cannot be changed. Models that reject temperature and
 top-p show an explanation instead of sliders. Some Anthropic models accept only
 one of these settings; LOTTO uses temperature. Reasoning settings are handled
-automatically for translation and do not add another setup step.
+automatically for translation and do not add another setup step. GPT-6 Luna
+and GPT-6.1 Terra use no reasoning for routine translation; Sol/Astra use low
+reasoning. Sonnet 5.5 avoids up-front thinking, while Opus/Haiku 5.5 use low
+adaptive effort. Unsupported sampling is never sent.
 
 ### Editing older configurations
 

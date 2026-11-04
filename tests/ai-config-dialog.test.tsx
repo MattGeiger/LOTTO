@@ -9,7 +9,7 @@ import { validateApiKeyForService } from "@/components/translation/ai-config/sha
 afterEach(cleanup);
 const next = () => fireEvent.click(screen.getByRole("button", { name: /^Next$/ }));
 const oldConfig: AiConfigPublic = {
-  id: 9, name: "Existing provider", serviceType: "OpenAI", model: "gpt-4o-mini-2024-07-18",
+  id: 9, name: "Existing provider", serviceType: "Google", model: "gemini-2.5-flash-lite",
   inputCost: 0.123, outputCost: 0.456, unitPrice: "per_1k", temperature: 0, topP: 0,
   thinkingLevel: "high", maxTokens: 8192, inputTokenLimit: 128000, outputTokenLimit: 16384,
   isActive: false, hasApiKey: true, createdAt: 1, updatedAt: 2,
@@ -38,12 +38,33 @@ describe("simplified model wizard compatibility", () => {
   });
 
   it("keeps unsupported sampling out of the existing Parameters step", () => {
-    render(<AiConfigDialog open mode="edit" config={{ ...oldConfig, model: "gpt-5.6-luna" }} onOpenChange={vi.fn()} onSave={vi.fn()} />);
+    render(<AiConfigDialog open mode="edit" config={{ ...oldConfig, serviceType: "OpenAI", model: "gpt-6.1-sol" }} onOpenChange={vi.fn()} onSave={vi.fn()} />);
     next(); next(); next(); next();
     expect(screen.queryAllByRole("slider")).toHaveLength(0);
     expect(screen.getByText(/does not accept temperature/)).toBeInTheDocument();
     next();
     expect(screen.getByRole("button", { name: "Save Changes" })).toBeEnabled();
+  });
+
+  it.each([
+    ["OpenAI", "gpt-6-luna", true], ["OpenAI", "gpt-6.1-terra", true],
+    ["OpenAI", "gpt-6.1-sol", false], ["Anthropic", "claude-sonnet-5-5", false],
+    ["Anthropic", "claude-opus-5-5", false], ["Anthropic", "claude-haiku-5-5", false],
+  ] as const)("preserves all six steps for %s %s", async (serviceType, model, sampling) => {
+    const save = vi.fn().mockResolvedValue(true);
+    render(<AiConfigDialog open mode="edit" config={{ ...oldConfig, serviceType, model }} onOpenChange={vi.fn()} onSave={save} />);
+    expect(screen.getByLabelText("Model ID")).toHaveValue(model);
+    next(); next();
+    if (model === "claude-haiku-5-5") expect(screen.getByRole("note")).toHaveTextContent("100,000 tokens");
+    next();
+    expect(screen.getByLabelText("Translation Output Budget Per Request")).toHaveValue("8192");
+    next();
+    expect(screen.queryAllByRole("slider")).toHaveLength(sampling ? 2 : 0);
+    next();
+    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+    expect(save.mock.calls[0][0]).toMatchObject({ model, serviceType, inputCost: 0.123, outputCost: 0.456 });
+    expect(save.mock.calls[0][0]).not.toHaveProperty("apiKey");
   });
 
   it("accepts provider key formats without warning on underscores or the Google AQ prefix", () => {

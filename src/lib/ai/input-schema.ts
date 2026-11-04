@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { AI_SERVICE_TYPES, UNIT_PRICES } from "./types";
 import { MAX_TRANSLATION_MAX_OUTPUT_TOKENS } from "./output-budget";
-import { findCatalogueEntry } from "./catalogue";
+import { findModelIdentity } from "./catalogue";
 
 export const aiConfigInputSchema = z.object({
   name: z.string().min(1).max(100),
@@ -20,6 +20,6 @@ export const aiConfigInputSchema = z.object({
   outputTokenLimit: z.number().int().min(1).nullable().optional(),
   isActive: z.boolean().optional(),
 }).refine((input) => {
-  const entry = findCatalogueEntry(input.model);
+  const entry = findModelIdentity(input.model);
   return input.isActive === false || !entry || entry.provider === input.serviceType;
 }, { message: "The model belongs to a different provider.", path: ["model"] });

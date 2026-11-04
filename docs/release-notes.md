@@ -1,3 +1,16 @@
+## Version 2.1.0 — November 4, 2026
+
+- **Current AI model choices.** Choose Claude Sonnet, Opus or Haiku 5.5, or
+  GPT-6 Luna, GPT-6.1 Terra or GPT-6.1 Sol. GPT-6 Astra and Claude Fable 5.1
+  remain available. Google choices and the default model are unchanged.
+- **The same simple setup.** Choose a model, enter its API key and complete
+  the existing six steps. Reference prices and token limits fill automatically;
+  compatible parameters are handled for you. Saving does not run a billed test.
+- **Clearer guidance for older models.** Superseded presets leave the dropdown.
+  Existing configurations keep their saved model and key; choose a replacement
+  deliberately when editing. Custom supports compatible unlisted models,
+  including GPT-6 Sol. Known shut-down models show recovery guidance.
+
 ## Version 2.0.0 — October 9, 2026
 
 **A better way to wait.** LOTTO 2.0 brings realtime updates, less unnecessary

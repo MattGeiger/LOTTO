@@ -8,6 +8,19 @@ who use both apps should recognize the setup, controls, and animated icon
 language. Parity does not require every FEED feature or wizard step; the
 approved LOTTO differences below govern what is included.
 
+## Version 2.1.0 catalog maintenance
+
+The owner approved a LOTTO-curated catalog refresh on November 4, 2026.
+[The refresh record](AI_MODEL_CATALOG_REFRESH_2.1.0.md) supersedes rc.4's model
+list, while its six-step component structure remains the source pattern.
+Current model facts come from provider documentation. Internal translation
+profiles distinguish disabled, between-tools and adaptive Claude thinking;
+OpenAI sampling is available only with the internal no-reasoning profile.
+No Thinking Level step, spending UI or provider SDK is introduced. Google
+preset choices and the default are unchanged; Gemini 4 Argon is excluded.
+Unused FEED language-coverage/allowance/tool metadata and helpers were removed;
+LOTTO did not use those fields to restrict translation languages or spending.
+
 ## Source Of Truth
 
 **Approved rc.4 port:** [AI Configuration rc.4 port plan](AI_CONFIGURATION_RC4_PORT_PLAN.md)

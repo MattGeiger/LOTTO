@@ -8,7 +8,7 @@
 "use client";
 
 import { BotIcon } from "@/components/animate-ui/icons/bot";
-import { findCatalogueEntry } from "@/lib/ai/catalogue";
+import { findModelIdentity } from "@/lib/ai/catalogue";
 import { lifecycleNotice } from "../model-notices";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -54,7 +54,7 @@ export function ServiceStep({ mode, data, onChange, isLoading = false }: BaseSte
   const names = getModelNames(data.serviceType);
   // An existing withdrawn preset must remain named in the controlled select.
   if (mode === "edit" && data.modelName !== CUSTOM_MODEL && !names.includes(data.modelName)) names.unshift(data.modelName);
-  const notice = lifecycleNotice(findCatalogueEntry(data.modelName === CUSTOM_MODEL ? data.customModel : data.model));
+  const notice = lifecycleNotice(findModelIdentity(data.modelName === CUSTOM_MODEL ? data.customModel : data.model));
   const handleServiceTypeChange = (serviceType: AiServiceType) => {
     const first = getModelSpecsForService(serviceType)[0];
     onChange({

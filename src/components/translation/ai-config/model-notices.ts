@@ -20,7 +20,7 @@
  */
 
 // Lifecycle notice copied from FEED v1.8.0 (b53e2e5). No spending UI.
-import { findCatalogueEntry, type CatalogueEntry as CatalogueModel } from "@/lib/ai/catalogue"
+import { findCatalogueEntry, isRetiredModel, type ModelIdentity as CatalogueModel } from "@/lib/ai/catalogue"
 
 export type NoticeTone = 'warning' | 'danger'
 
@@ -42,16 +42,23 @@ export interface ModelNotice {
  */
 export const lifecycleNotice = (model: CatalogueModel | undefined): ModelNotice | null => {
   if (!model) return null
-  const { status, shutdownDate, replacement } = model.lifecycle
+  const { status, shutdownDate, transitionDate, replacement } = model.lifecycle
   const customReplacement = replacement && findCatalogueEntry(replacement)?.lifecycle.offered === false;
   const moveTo = replacement ? ` Suggested replacement: ${replacement}${customReplacement ? ' (enter through Custom)' : ''}.` : ''
 
-  if (status === 'retired') {
+  if (isRetiredModel(model)) {
     return {
       label: 'Retired',
       tone: 'danger',
       detail: `${model.id} has been shut down and requests to it fail.${moveTo}`,
     }
+  }
+
+  if (transitionDate) {
+    return {
+      label: `Changes ${transitionDate}`, tone: 'warning',
+      detail: `From ${transitionDate}, the provider automatically routes ${model.id} to ${replacement}, with that model's behavior and pricing. Review and select the replacement deliberately.`,
+    };
   }
 
   if (status === 'deprecated') {

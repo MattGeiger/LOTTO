@@ -7,7 +7,7 @@
 
 // Model-specific, free access lookup adapted from FEED v1.8.0 checkAccess.
 // Visibility is not a generation entitlement or credit check.
-import { findCatalogueEntry } from "./catalogue";
+import { findModelIdentity, modelRetirementMessage } from "./catalogue";
 import { providerFetch, ProviderFailureError } from "./provider-failure";
 import type { AiServiceType } from "./types";
 
@@ -21,10 +21,12 @@ export const validateApiKey = async (
   if (!apiKey) return { ok: false, message: "No API key provided." };
   if (!model?.trim()) return { ok: false, message: "Select a model before testing access." };
   const selected = model.trim();
-  const entry = findCatalogueEntry(selected);
+  const entry = findModelIdentity(selected);
   if (entry && entry.provider !== serviceType) {
     return { ok: false, message: "The selected model belongs to a different provider." };
   }
+  const retired = modelRetirementMessage(selected);
+  if (retired) return { ok: false, message: retired };
   const id = encodeURIComponent(selected);
   try {
     let response: Response;

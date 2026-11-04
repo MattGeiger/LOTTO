@@ -3,7 +3,7 @@
 // Request decisions ported from FEED v1.8.0 provider TranslationService classes.
 // LOTTO retains REST and internal translation defaults, without thinking UI.
 
-import { capabilitiesFor, findCatalogueEntry, resolveReasoning } from "./catalogue";
+import { capabilitiesFor, findCatalogueEntry, findModelIdentity, modelRetirementMessage, resolveReasoning } from "./catalogue";
 import { normalizeTranslationOutputBudget } from "./output-budget";
 import { ProviderFailureError } from "./provider-failure";
 import type { AiServiceType } from "./types";
@@ -17,9 +17,12 @@ export type ProviderParameters = {
 
 export function providerParameters(p: ProviderParameters, outputTokens: number): Record<string, unknown> {
   const entry = findCatalogueEntry(p.model);
-  if (entry && entry.provider !== p.serviceType) {
+  const identity = findModelIdentity(p.model);
+  if (identity && identity.provider !== p.serviceType) {
     throw new ProviderFailureError("misconfigured");
   }
+  const retired = modelRetirementMessage(p.model);
+  if (retired) throw Object.assign(new ProviderFailureError("misconfigured"), { message: retired });
   const capabilities = capabilitiesFor(p.serviceType, p.model);
   const maxTokens = Math.min(
     normalizeTranslationOutputBudget(outputTokens, entry?.maxOutputTokens),
@@ -51,9 +54,8 @@ export function providerParameters(p: ProviderParameters, outputTokens: number):
         max_tokens: maxTokens,
         ...sampling,
         ...(control.kind === "adaptive"
-          ? control.canDisable
-            ? { thinking: { type: "disabled" } }
-            : { thinking: { type: "adaptive" }, output_config: { effort: reasoning } }
+          ? { thinking: { type: control.translationMode },
+              ...(control.translationMode !== "disabled" ? { output_config: { effort: reasoning } } : {}) }
           : {}),
       };
     }
