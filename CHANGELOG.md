@@ -30,6 +30,10 @@
 - Updated README, staff Help, in-app notes, FEED parity, current-state roadmap,
   release records and the source-linked implementation/audit plan. Historical
   rc.4 evidence is preserved. Production release targets WTH only.
+- Released WTH production from `c09ec6f`; explicit configuration revision 8
+  preserves all public data. Hosted version/notes/dropdowns, unchanged saved
+  AI records, free active-Google metadata visibility and hydration checks pass.
+  See `docs/AI_MODEL_CATALOG_REFRESH_2.1.0.md` for the production receipt.
 
 ## [2.0.0] — October 9, 2026
 

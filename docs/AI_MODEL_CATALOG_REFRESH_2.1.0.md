@@ -124,3 +124,44 @@ bump alone must not leave public catalog/pack reads on a mismatched document.
 Do not change the Worker, saved operating configuration, staff credentials or
 other agencies to accomplish this release. Record actual hosted verification
 and deployment identities only after they have been observed.
+
+## WTH production receipt — November 4, 2026
+
+- Verified account `william-temple-house-tech`, team `wth-apps`, project
+  `wthlotto` / `prj_zNP9ZGxuCuG6OhXgtyCwth1KTzdm`. Prior deployment
+  `dpl_FyPr2jLWagmiYiCvj26E1nKYXUQv` remains a recovery reference; no rollback
+  was performed. St. Johns and the shared production branch were untouched.
+- Uploaded only a clean Git archive of application commit `c09ec6f`; it includes
+  the unchanged production runtime diagnostic. Local data, credentials, test
+  artifacts and the original checkout's pending edits were excluded.
+- Both hosted production builds passed. Publication build
+  `dpl_D253DjCyEQyrbiiZ8kHqinr4N94d` temporarily used the existing gate-off
+  publication procedure through deployment-only overrides. Stored project
+  environment settings and secrets were not edited.
+- The existing authenticated WTH staff session explicitly activated 2.1.0
+  through `/api/state/configuration` at **10:33:23 PST** (18:33:23 UTC).
+  HTTP 200 acknowledged revision **8**. Independent envelope/schema/agency/
+  release/checksum validation passed. All public data stayed exactly equal to
+  revision 7: nine enabled languages and 903 published translations.
+- Final deployment `dpl_5GCWRtNHyJcxt3jK66K1hDBrVazh`,
+  `wthlotto-7lnxuwren-wth-apps.vercel.app`, is Ready and serves
+  `https://williamtemple.app` with Cloudflare public configuration reads enabled.
+  Public language catalog, Chinese pack, compatible queue response and manifest
+  remain byte-identical. Core public routes return 200; an unauthenticated AI
+  configuration write returns 401. These bounded checks do not quantify SQL
+  work or Neon savings. Release/staff diagnostics are deliberate traffic.
+- Saved AI configuration responses are unchanged (two records). The active
+  Gemini 3.5 Flash-Lite configuration passed its free metadata check. No key,
+  model, price, activation, operating setting or queue data was edited.
+- Hosted browser review confirms all three exact provider dropdowns, 2.1.0,
+  the release-notes dialog and Admin's Persistence confirmed card. An unsaved
+  Add Configuration review was cancelled without entering a key or saving.
+  Hosted hydration/interactivity smoke passed; Home's onboarding-only absence
+  of a main element was its sole non-fatal warning. No new physical-device or
+  paid generation claim is made.
+- [Sanitized verification](validation/ai-config-2.1.0/production-verification.json),
+  [live release notes](validation/ai-config-2.1.0/production-release-notes.png),
+  [live Claude dropdown](validation/ai-config-2.1.0/production-claude-dropdown.png).
+
+The source tag includes this documentation receipt after the deployed
+application commit; the receipt adds no application or staff-guide behavior.

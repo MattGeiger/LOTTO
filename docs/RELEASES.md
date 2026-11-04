@@ -9,6 +9,24 @@ physical-device gates for this scope. Paid provider generation is excluded.
 See [implementation and validation](AI_MODEL_CATALOG_REFRESH_2.1.0.md) for the
 exact scope, official sources, audit counts and release verification.
 
+## WTH production receipt
+
+- Released clean application commit `c09ec6f` directly to WTH, preserving its
+  existing runtime diagnostic. Final Ready deployment:
+  [`dpl_5GCWRtNHyJcxt3jK66K1hDBrVazh`](https://vercel.com/wth-apps/wthlotto/5GCWRtNHyJcxt3jK66K1hDBrVazh).
+- Explicit public-configuration activation accepted revision 8 at 10:33:23 PST
+  on November 4, 2026. Schema, agency, release and checksum validation passed;
+  the public document's data is unchanged. Final public catalog/pack/queue
+  reads identify Cloudflare, with no saved environment-setting change.
+- Live 2.1.0 notes and all 12 preset choices verified. Saved AI records,
+  language/pack/queue responses and manifest are unchanged; active Google
+  metadata visibility, hosted hydration smoke and public/auth boundary checks
+  pass. Full local suite: 1,123 passed, 1 skipped; build/type/lint/49-chunk scan
+  pass. No paid generation, physical-device acceptance or savings claim.
+- St. Johns, shared-main deployment triggers and original workspace edits were
+  untouched. The release tag adds only documentation/evidence after the
+  deployed application commit. See the linked record for exact receipts.
+
 # LOTTO v2.0.0
 
 **Stable release approved October 9, 2026.** Promotes the owner-accepted RC.12

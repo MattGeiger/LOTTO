@@ -1,0 +1,112 @@
+{
+  "version": "2.1.0",
+  "sourceCommit": "c09ec6fe39518485ae1c4e014bba4572cf1d9355",
+  "verifiedAt": "2026-11-04T18:36:50.993Z",
+  "project": "wth-apps/wthlotto",
+  "domain": "https://williamtemple.app",
+  "deployment": "dpl_5GCWRtNHyJcxt3jK66K1hDBrVazh",
+  "deploymentUrl": "https://wthlotto-7lnxuwren-wth-apps.vercel.app",
+  "publicationDeployment": "dpl_D253DjCyEQyrbiiZ8kHqinr4N94d",
+  "priorDeployment": "dpl_FyPr2jLWagmiYiCvj26E1nKYXUQv",
+  "configuration": {
+    "release": "2.1.0",
+    "revision": 8,
+    "activatedAt": "2026-11-04T18:33:23.477Z",
+    "checksum": "sha256:e5ceba736e46b28184ff26690f00bfd19b5ffa9e9dc776a2c432a0177fa2be39",
+    "dataUnchanged": true,
+    "enabledLanguages": 9,
+    "publishedTranslations": 903
+  },
+  "aiConfigurations": {
+    "count": 2,
+    "unchanged": true,
+    "responseSha256": "12da4a4f47a5f14d1ba338bca5a100fa5b56279d5811466e4d33891ed847a8d3"
+  },
+  "activeGoogleMetadataCheck": {
+    "httpStatus": 200,
+    "ok": true,
+    "generationAccessTested": false,
+    "availableCreditTested": false,
+    "translationTokensUsed": false
+  },
+  "liveDropdowns": {
+    "OpenAI": [
+      "gpt-6-luna",
+      "gpt-6.1-terra",
+      "gpt-6.1-sol",
+      "gpt-6-astra",
+      "Custom"
+    ],
+    "Anthropic": [
+      "claude-sonnet-5.5",
+      "claude-opus-5.5",
+      "claude-fable-5.1",
+      "claude-haiku-5.5",
+      "Custom"
+    ],
+    "Google": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.6-flash",
+      "gemini-3.8-flash",
+      "gemini-3.1-pro-preview",
+      "Custom"
+    ]
+  },
+  "checks": {
+    "/api/languages?client": {
+      "status": 200,
+      "hash": "b204e799b8dbdc2e2552e67f8de97e37a37510bcc451bd36ece6f8f8a392e78b",
+      "unchanged": true,
+      "configurationSource": "cloudflare",
+      "stateSource": null
+    },
+    "/api/state?public=1": {
+      "status": 200,
+      "hash": "77c3f3cef244ab9170f79534f670d867b1e7eb21a29b2d86bcff9d51cd671c4f",
+      "unchanged": true,
+      "configurationSource": null,
+      "stateSource": "cloudflare"
+    },
+    "/manifest.webmanifest": {
+      "status": 200,
+      "hash": "b54df646e5da5d7b9eb334b8793cf7b87462be448555fdee6f298b37c1e52148",
+      "unchanged": true,
+      "configurationSource": null,
+      "stateSource": null
+    },
+    "/api/translations/pack?code=zh": {
+      "status": 200,
+      "hash": "c8113b9eaac12803647ea5353031c10d47bfc7b271889ca441797acb8f1179ec",
+      "unchanged": true,
+      "configurationSource": "cloudflare",
+      "stateSource": null
+    },
+    "/": {
+      "status": 200
+    },
+    "/display": {
+      "status": 200
+    },
+    "/inventory": {
+      "status": 200
+    },
+    "/arcade": {
+      "status": 200
+    },
+    "/help": {
+      "status": 200
+    },
+    "/login": {
+      "status": 200
+    },
+    "/robots.txt": {
+      "status": 200
+    },
+    "unauthenticatedAiWrite": 401
+  },
+  "hostedHydrationSmoke": "passed; Home onboarding has no main element (non-fatal warning)",
+  "liveGenerationTested": false,
+  "physicalDeviceTested": false,
+  "savedProductionConfigurationWritten": false,
+  "otherAgencyDeploymentsChanged": false
+}
