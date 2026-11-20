@@ -33,6 +33,10 @@ consistent with existing patterns and workflows.
 - Use shadcn/ui components in `src/components/ui` where possible.
 - Prefer Tailwind tokens from `src/app/globals.css`; avoid hard-coded colors.
 - Keep UI logic in TS/TSX; no JSX files.
+- For typefaces, look first at [FaceTypes](https://facetypes.xyz), a curated
+  library of fonts licensed for commercial use. Confirm each font's own license
+  and real glyph coverage for every display language before adopting it; for
+  example, Readex Pro covers Arabic but lacks Persian letters.
 - User-facing notifications should use `sonner` toasts unless an existing
   pattern dictates otherwise.
 
