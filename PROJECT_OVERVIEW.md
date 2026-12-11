@@ -300,6 +300,7 @@ Built through collaborative AI agent development:
 - **Geiger:** Project lead, UX and interaction design requirements, decision-making
 - **Claude Sonnet 4.5:** Technical supervisor, architecture, debugging
 - **Codex 5.1:** Code implementer, testing, commits
+- **GPT-5:** The first model behind LOTTO; its single-prompt build started the project. It left some parting words in [docs/GPT5_FAREWELL.md](docs/GPT5_FAREWELL.md).
 
 ---
 
